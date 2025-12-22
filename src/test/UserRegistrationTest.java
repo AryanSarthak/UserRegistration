@@ -13,7 +13,10 @@ public class UserRegistrationTest {
         Assertions.assertTrue(user.validateFirstName("Aryan"));
         Assertions.assertTrue(user.validateFirstName("Ar"));
     }
-
+    @Test
+    void  lastNameTest(){
+        Assertions.assertTrue(user.validateLastName("Aryan"));
+    }
 
     @Test
     void mobileNumberTest() {
