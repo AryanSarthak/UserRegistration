@@ -4,6 +4,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.junit.jupiter.api.Assertions;
 import registration.UserRegistration;
+import registration.UserRegistrationException;
 
 public class EmailParameterizedTest {
 
@@ -21,7 +22,7 @@ public class EmailParameterizedTest {
             "abc@gmail.com.com",
             "abc+100@gmail.com"
     })
-    void emailTest(String email) {
+    void emailTest(String email) throws UserRegistrationException {
         Assertions.assertTrue(user.validateEmail(email));
     }
 
@@ -41,7 +42,7 @@ public class EmailParameterizedTest {
             "abc@gmail.com.1a",
             "abc@gmail.com.aa.au"
     })
-    void wrongEmailTest(String email) {
+    void wrongEmailTest(String email) throws UserRegistrationException {
         Assertions.assertFalse(user.validateEmail(email));
     }
 }
